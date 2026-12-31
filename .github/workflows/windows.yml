@@ -1,0 +1,69 @@
+name: Windows x64
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: windows-x64-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: ./Build.ps1 -PrepareOnly
+      - uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-libbotan
+            mingw-w64-ucrt-x86_64-minizip
+            mingw-w64-ucrt-x86_64-qrencode
+            mingw-w64-ucrt-x86_64-readline
+            mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-qt6-base
+            mingw-w64-ucrt-x86_64-qt6-svg
+            mingw-w64-ucrt-x86_64-qt6-tools
+            mingw-w64-ucrt-x86_64-qt6-imageformats
+      - shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          cmake -S out/source -B out/build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/out/WonderNotes" \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_PREFIX_PATH="$MINGW_PREFIX" \
+            -DWITH_TESTS=ON -DWITH_GUI_TESTS=ON -DKPXC_MINIMAL=ON \
+            -DKPXC_FEATURE_NETWORK=OFF -DKPXC_FEATURE_UPDATES=OFF -DKPXC_FEATURE_DOCS=OFF
+          cmake --build out/build --parallel 3
+      - shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          ctest --test-dir out/build --no-tests=error --output-on-failure --timeout 300 \
+            -R '^(testkdbx[234]|testentry|testdatabase|testentrymodel|testcryptohash)$'
+          testgui=$(find out/build -iname testgui.exe -print -quit)
+          test -f "$testgui"
+          "$testgui" testAddEntry
+      - shell: msys2 {0}
+        run: |
+          set -euo pipefail
+          cmake --install out/build
+          cp NOTICE COPYING LICENSE.GPL-* out/WonderNotes/
+          test -s out/WonderNotes/WonderNotes.exe
+          test -s out/WonderNotes/Qt6Core.dll
+          test -s out/WonderNotes/platforms/qwindows.dll
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: WonderNotes-Windows-x64
+          path: out/WonderNotes/
+          if-no-files-found: error
+          retention-days: 14
