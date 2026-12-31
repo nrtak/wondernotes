@@ -1,0 +1,13 @@
+*
+!.gitignore
+!.github/
+!.github/workflows/
+!.github/workflows/windows.yml
+!COPYING
+!LICENSE.GPL-2
+!LICENSE.GPL-3
+!CMakePresets.json
+!Build.ps1
+!WonderNotes.patch
+!Wonder.ico
+!NOTICE
