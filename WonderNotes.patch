@@ -1,0 +1,718 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8d74c75..96323fa 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -52 +52 @@
+-option(KPXC_MINIMAL "Build KeePassXC with the minimal feature set required for basic usage" OFF)
++option(KPXC_MINIMAL "Build KeePassXC with the minimal feature set required for basic usage" ON)
+@@ -65,3 +65,3 @@
+-option(KPXC_FEATURE_NETWORK "Include code that reaches out to external networks (e.g. downloading icons)" ON)
+-option(KPXC_FEATURE_UPDATES "Include automatic update checks; disable for managed distributions" ON)
+-option(KPXC_FEATURE_DOCS "Build offline documentation; requires asciidoctor tool" ON)
++option(KPXC_FEATURE_NETWORK "Include code that reaches out to external networks (e.g. downloading icons)" OFF)
++option(KPXC_FEATURE_UPDATES "Include automatic update checks; disable for managed distributions" OFF)
++option(KPXC_FEATURE_DOCS "Build offline documentation; requires asciidoctor tool" OFF)
+@@ -390 +390 @@
+-    set(PROGNAME KeePassXC)
++    set(PROGNAME WonderNotes)
+@@ -397 +397 @@
+-    set(PROGNAME KeePassXC)
++    set(PROGNAME WonderNotes)
+@@ -408 +408 @@
+-    set(PROGNAME keepassxc)
++    set(PROGNAME wondernotes)
+diff --git a/share/icons/icons.qrc b/share/icons/icons.qrc
+index 3e82e17..9feed0c 100644
+--- a/share/icons/icons.qrc
++++ b/share/icons/icons.qrc
+@@ -3,0 +4 @@
++        <file alias="wonder.ico">../windows/Wonder.ico</file>
+diff --git a/share/windows/Wonder.ico b/share/windows/Wonder.ico
+new file mode 100644
+index 0000000000000000000000000000000000000000..afb4d9cf2d8769c9b37086009d625a7418b26db7
+GIT binary patch
+literal 4012
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/share/windows/icon.rc b/share/windows/icon.rc
+index aa025d8..9617036 100644
+--- a/share/windows/icon.rc
++++ b/share/windows/icon.rc
+@@ -1 +1 @@
+-IDI_ICON1    ICON    DISCARDABLE    "keepassxc.ico"
++IDI_ICON1    ICON    DISCARDABLE    "Wonder.ico"
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 07ed318..5598b5e 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -424,2 +424,2 @@
+-            NAME "KeePassXC"
+-            COMPANY_NAME "KeePassXC Team"
++            NAME "Wonder Notes"
++            COMPANY_NAME "Wonder Notes contributors"
+@@ -495,4 +494,0 @@
+-    execute_process(COMMAND ${CMAKE_COMMAND} -E copy
+-            "${CMAKE_SOURCE_DIR}/LICENSE.GPL-2"
+-            "${CMAKE_CURRENT_BINARY_DIR}/INSTALLER_LICENSE.txt")
+-
+@@ -500,4 +495,0 @@
+-    configure_file("${CMAKE_SOURCE_DIR}/cmake/WindowsCodesign.cmake.in" "${CMAKE_BINARY_DIR}/WindowsCodesign.cmake" @ONLY)
+-    set(CPACK_PRE_BUILD_SCRIPTS "${CMAKE_BINARY_DIR}/WindowsCodesign.cmake")
+-    set(CPACK_POST_BUILD_SCRIPTS "${CMAKE_BINARY_DIR}/WindowsCodesign.cmake")
+-
+@@ -506 +498 @@
+-    set(CPACK_GENERATOR "ZIP;WIX")
++    set(CPACK_GENERATOR "ZIP")
+@@ -513,43 +505 @@
+-    set(CPACK_RESOURCE_FILE_LICENSE "${CMAKE_CURRENT_BINARY_DIR}/INSTALLER_LICENSE.txt")
+-    set(CPACK_NSIS_ENABLE_UNINSTALL_BEFORE_INSTALL ON)
+-    set(CPACK_NSIS_MUI_ICON "${CMAKE_SOURCE_DIR}/share/windows/keepassxc.ico")
+-    set(CPACK_NSIS_MUI_UNIICON "${CPACK_NSIS_MUI_ICON}")
+-    set(CPACK_NSIS_INSTALLED_ICON_NAME "\\\\${PROGNAME}.exe")
+-    set(CPACK_NSIS_MUI_WELCOMEFINISHPAGE_BITMAP "${CMAKE_SOURCE_DIR}/share/windows/installer-wizard.png")
+-    set(CPACK_NSIS_MUI_UNWELCOMEFINISHPAGE_BITMAP "${CMAKE_SOURCE_DIR}/share/windows/installer-wizard.png")
+-    set(CPACK_NSIS_CREATE_ICONS_EXTRA "CreateShortCut '$SMPROGRAMS\\\\$STARTMENU_FOLDER\\\\${PROGNAME}.lnk' '$INSTDIR\\\\${PROGNAME}.exe'")
+-    set(CPACK_NSIS_DELETE_ICONS_EXTRA "Delete '$SMPROGRAMS\\\\$START_MENU\\\\${PROGNAME}.lnk'")
+-    set(CPACK_NSIS_EXTRA_PREINSTALL_COMMANDS "ExecWait 'Taskkill /IM KeePassXC.exe'")
+-    set(CPACK_NSIS_EXTRA_PREINSTALL_COMMANDS "${CPACK_NSIS_EXTRA_PREINSTALL_COMMANDS}\nExecWait 'Taskkill /IM keepassxc-proxy.exe /F'")
+-    set(CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS "ExecWait 'Taskkill /IM KeePassXC.exe'")
+-    set(CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS "${CPACK_NSIS_EXTRA_UNINSTALL_COMMANDS}\nExecWait 'Taskkill /IM keepassxc-proxy.exe /F'")
+-    set(CPACK_NSIS_URL_INFO_ABOUT "https://keepassxc.org")
+-    set(CPACK_NSIS_DISPLAY_NAME ${PROGNAME})
+-    set(CPACK_NSIS_PACKAGE_NAME "${PROGNAME} v${KEEPASSXC_VERSION}")
+-    set(CPACK_NSIS_MUI_FINISHPAGE_RUN "../${PROGNAME}.exe")
+-    set(CPACK_WIX_UPGRADE_GUID 88785A72-3EAE-4F29-89E3-BC6B19BA9A5B)
+-    set(CPACK_WIX_PRODUCT_ICON "${CMAKE_SOURCE_DIR}/share/windows/keepassxc.ico")
+-    set(CPACK_WIX_UI_BANNER "${CMAKE_SOURCE_DIR}/share/windows/installer-banner.png")
+-    set(CPACK_WIX_UI_DIALOG "${CMAKE_SOURCE_DIR}/share/windows/installer-wizard.png")
+-    set(CPACK_WIX_UI_REF "KPXC_InstallDir")
+-    set(CPACK_WIX_TEMPLATE "${CMAKE_SOURCE_DIR}/share/windows/wix-template.xml")
+-    set(CPACK_WIX_PATCH_FILE "${CMAKE_SOURCE_DIR}/share/windows/wix-patch.xml")
+-    set(CPACK_WIX_EXTRA_SOURCES
+-            "${CMAKE_SOURCE_DIR}/share/windows/KPXC_InstallDir.wxs"
+-            "${CMAKE_SOURCE_DIR}/share/windows/KPXC_InstallDirDlg.wxs"
+-            "${CMAKE_SOURCE_DIR}/share/windows/KPXC_ExitDlg.wxs")
+-    set(CPACK_WIX_PROPERTY_ARPURLINFOABOUT  "https://keepassxc.org")
+-    set(CPACK_WIX_EXTENSIONS "WixUtilExtension.dll")
+-    string(TOLOWER "${CMAKE_CXX_COMPILER_ARCHITECTURE_ID}" _windows_package_arch)
+-    if(NOT _windows_package_arch)
+-        string(TOLOWER "${CMAKE_SYSTEM_PROCESSOR}" _windows_package_arch)
+-    endif()
+-    if(_windows_package_arch MATCHES "^(arm64|aarch64)$")
+-        set(CPACK_WIX_ARCHITECTURE arm64)
+-    elseif(_windows_package_arch MATCHES "^(amd64|x64|x86_64)$")
+-        set(CPACK_WIX_ARCHITECTURE x64)
+-    else()
+-        message(FATAL_ERROR
+-                "Unsupported Windows package architecture: "
+-                "${CMAKE_CXX_COMPILER_ARCHITECTURE_ID} (${CMAKE_SYSTEM_PROCESSOR})")
+-    endif()
++    install(FILES ../COPYING ../LICENSE.GPL-2 ../LICENSE.GPL-3 DESTINATION .)
+diff --git a/src/core/Config.cpp b/src/core/Config.cpp
+index 209113b..8dadff9 100644
+--- a/src/core/Config.cpp
++++ b/src/core/Config.cpp
+@@ -559 +559 @@
+-            QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + "/keepassxc";
++            QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + "/wondernotes";
+@@ -564 +564 @@
+-        oldLocalConfigPath += QString("/keepassxc%1.ini").arg(suffix);
++        oldLocalConfigPath += QString("/wondernotes%1.ini").arg(suffix);
+@@ -593 +593 @@
+-        return {portableConfigDir().append("/keepassxc.ini"), portableConfigDir().append("/keepassxc_local.ini")};
++        return {portableConfigDir().append("/wondernotes.ini"), portableConfigDir().append("/wondernotes_local.ini")};
+@@ -607 +607 @@
+-    configPath = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/keepassxc";
++    configPath = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/wondernotes";
+@@ -618 +618 @@
+-    localConfigPath = xdgStateHome + "/keepassxc";
++    localConfigPath = xdgStateHome + "/wondernotes";
+@@ -626,2 +626,2 @@
+-    configPath += QString("/keepassxc%1.ini").arg(suffix);
+-    localConfigPath += QString("/keepassxc%1.ini").arg(suffix);
++    configPath += QString("/wondernotes%1.ini").arg(suffix);
++    localConfigPath += QString("/wondernotes%1.ini").arg(suffix);
+@@ -631,2 +631,2 @@
+-    configPath = env.value("KPXC_CONFIG", configPath);
+-    localConfigPath = env.value("KPXC_CONFIG_LOCAL", localConfigPath);
++    configPath = env.value("WONDERNOTES_CONFIG", configPath);
++    localConfigPath = env.value("WONDERNOTES_CONFIG_LOCAL", localConfigPath);
+diff --git a/src/gui/Application.cpp b/src/gui/Application.cpp
+index 432525a..6707a78 100644
+--- a/src/gui/Application.cpp
++++ b/src/gui/Application.cpp
+@@ -69 +69 @@
+-    auto identifier = QStringLiteral("keepassxc");
++    auto identifier = QStringLiteral("wondernotes");
+diff --git a/src/gui/DatabaseOpenWidget.cpp b/src/gui/DatabaseOpenWidget.cpp
+index e6e8d24..9651440 100644
+--- a/src/gui/DatabaseOpenWidget.cpp
++++ b/src/gui/DatabaseOpenWidget.cpp
+@@ -254 +254 @@
+-    auto label = tr("Unlock KeePassXC Database");
++    auto label = tr("Unlock Wonder Notes");
+diff --git a/src/gui/DatabaseOpenWidget.ui b/src/gui/DatabaseOpenWidget.ui
+index 0723ba2..f398356 100644
+--- a/src/gui/DatabaseOpenWidget.ui
++++ b/src/gui/DatabaseOpenWidget.ui
+@@ -14 +14 @@
+-   <string>Unlock KeePassXC Database</string>
++   <string>Unlock Wonder Notes</string>
+@@ -91 +91 @@
+-             <string>Unlock KeePassXC Database</string>
++             <string>Unlock Wonder Notes</string>
+diff --git a/src/gui/Icons.cpp b/src/gui/Icons.cpp
+index cdb553f..764d3a9 100644
+--- a/src/gui/Icons.cpp
++++ b/src/gui/Icons.cpp
+@@ -65 +65 @@
+-    return icon(applicationIconName(), false);
++    return QIcon(QStringLiteral(":/icons/wonder.ico"));
+diff --git a/src/gui/MainWindow.cpp b/src/gui/MainWindow.cpp
+index 8c93c7c..6ccec75 100644
+--- a/src/gui/MainWindow.cpp
++++ b/src/gui/MainWindow.cpp
+@@ -79 +79 @@
+-const QString MainWindow::BaseWindowTitle = "KeePassXC";
++const QString MainWindow::BaseWindowTitle = "Wonder Notes";
+diff --git a/src/gui/MainWindow.ui b/src/gui/MainWindow.ui
+index 79f2ab3..397790d 100644
+--- a/src/gui/MainWindow.ui
++++ b/src/gui/MainWindow.ui
+@@ -227 +227 @@
+-     <string>&amp;Database</string>
++     <string>&amp;Vault</string>
+@@ -231 +231 @@
+-      <string>&amp;Recent Databases</string>
++      <string>&amp;Recent Vaults</string>
+@@ -290 +290 @@
+-     <string>&amp;Entries</string>
++     <string>&amp;Notes</string>
+@@ -356 +356 @@
+-     <string>&amp;Groups</string>
++     <string>&amp;Folders</string>
+@@ -486 +486 @@
+-    <string>&amp;Open Database…</string>
++    <string>&amp;Open Vault…</string>
+@@ -489 +489 @@
+-    <string>Open Database</string>
++    <string>Open Vault</string>
+@@ -497 +497 @@
+-    <string>&amp;Save Database</string>
++    <string>&amp;Save Vault</string>
+@@ -505 +505 @@
+-    <string>&amp;Close Database</string>
++    <string>&amp;Close Vault</string>
+@@ -513 +513 @@
+-    <string>&amp;New Database…</string>
++    <string>&amp;New Vault…</string>
+@@ -516 +516 @@
+-    <string>Create Database</string>
++    <string>Create Vault</string>
+@@ -524 +524 @@
+-    <string>&amp;Merge From Database…</string>
++    <string>&amp;Merge From Vault…</string>
+@@ -527 +527 @@
+-    <string>Merge From Database</string>
++    <string>Merge From Vault</string>
+@@ -532 +532 @@
+-    <string>&amp;New Entry…</string>
++    <string>&amp;New Note…</string>
+@@ -535 +535 @@
+-    <string>New Entry</string>
++    <string>New Note</string>
+@@ -543 +543 @@
+-    <string>&amp;Edit Entry…</string>
++    <string>&amp;Edit Note…</string>
+@@ -546 +546 @@
+-    <string>Edit Entry…</string>
++    <string>Edit Note…</string>
+@@ -549 +549 @@
+-    <string>Edit Entry</string>
++    <string>Edit Note</string>
+@@ -560 +560 @@
+-    <string>E&amp;xpire Entry</string>
++    <string>E&amp;xpire Note</string>
+@@ -563 +563 @@
+-    <string>Expire Entry</string>
++    <string>Expire Note</string>
+@@ -566 +566 @@
+-    <string>Expire Entry</string>
++    <string>Expire Note</string>
+@@ -571 +571 @@
+-    <string>&amp;Delete Entry</string>
++    <string>&amp;Delete Note</string>
+@@ -574 +574 @@
+-    <string>Delete Entry</string>
++    <string>Delete Note</string>
+@@ -577 +577 @@
+-    <string>Delete Entry</string>
++    <string>Delete Note</string>
+@@ -585 +585 @@
+-    <string>&amp;New Group…</string>
++    <string>&amp;New Folder…</string>
+@@ -588 +588 @@
+-    <string>Create Group</string>
++    <string>Create Folder</string>
+@@ -593 +593 @@
+-    <string>&amp;Edit Group…</string>
++    <string>&amp;Edit Folder…</string>
+@@ -596 +596 @@
+-    <string>Edit Group</string>
++    <string>Edit Folder</string>
+@@ -601 +601 @@
+-    <string>&amp;Delete Group…</string>
++    <string>&amp;Delete Folder…</string>
+@@ -604 +604 @@
+-    <string>Delete Group</string>
++    <string>Delete Folder</string>
+@@ -620 +620 @@
+-    <string>Sort Groups A-Z</string>
++    <string>Sort Folders A-Z</string>
+@@ -628 +628 @@
+-    <string>Sort Groups Z-A</string>
++    <string>Sort Folders Z-A</string>
+@@ -633 +633 @@
+-    <string>Sa&amp;ve Database As…</string>
++    <string>Sa&amp;ve Vault As…</string>
+@@ -636 +636 @@
+-    <string>Save Database As</string>
++    <string>Save Vault As</string>
+@@ -644 +644 @@
+-    <string>Database &amp;Security…</string>
++    <string>Vault &amp;Security…</string>
+@@ -647 +647 @@
+-    <string>Show Database Security</string>
++    <string>Show Vault Security</string>
+@@ -655 +655 @@
+-    <string>Database &amp;Reports…</string>
++    <string>Vault &amp;Reports…</string>
+@@ -658 +658 @@
+-    <string>Show Database Reports</string>
++    <string>Show Vault Reports</string>
+@@ -672 +672 @@
+-    <string>&amp;Database Settings…</string>
++    <string>&amp;Vault Settings…</string>
+@@ -675 +675 @@
+-    <string>Show Database Settings</string>
++    <string>Show Vault Settings</string>
+@@ -708 +708 @@
+-    <string>&amp;Clone Entry…</string>
++    <string>&amp;Clone Note…</string>
+@@ -711 +711 @@
+-    <string>Clone Entry</string>
++    <string>Clone Note</string>
+@@ -722 +722 @@
+-    <string>Move Entry Up</string>
++    <string>Move Note Up</string>
+@@ -733 +733 @@
+-    <string>Move Entry Down</string>
++    <string>Move Note Down</string>
+@@ -801 +801 @@
+-    <string>Remove Passkey From Entry</string>
++    <string>Remove Passkey From Note</string>
+@@ -920 +920 @@
+-    <string>&amp;Lock Database</string>
++    <string>&amp;Lock Vault</string>
+@@ -928 +928 @@
+-    <string>Lock &amp;All Databases</string>
++    <string>Lock &amp;All Vaults</string>
+@@ -1105 +1105 @@
+-    <string>Save Database Backup…</string>
++    <string>Save Vault Backup…</string>
+@@ -1108 +1108 @@
+-    <string>Save Database Backup</string>
++    <string>Save Vault Backup</string>
+@@ -1294 +1294 @@
+-    <string>Clone Group...</string>
++    <string>Clone Folder...</string>
+@@ -1310 +1310 @@
+-    <string>&amp;Lock Database</string>
++    <string>&amp;Lock Vault</string>
+@@ -1353 +1353 @@
+-    <string>Show Group Panel</string>
++    <string>Show Folder Panel</string>
+@@ -1356 +1356 @@
+-    <string>Toggle Show Group Panel</string>
++    <string>Toggle Show Folder Panel</string>
+diff --git a/src/gui/WelcomeWidget.cpp b/src/gui/WelcomeWidget.cpp
+index 98b0e36..ccedeb5 100644
+--- a/src/gui/WelcomeWidget.cpp
++++ b/src/gui/WelcomeWidget.cpp
+@@ -33 +33 @@
+-    m_ui->welcomeLabel->setText(tr("Welcome to KeePassXC %1").arg(KEEPASSXC_VERSION));
++    m_ui->welcomeLabel->setText(QStringLiteral("Wonder Notes"));
+@@ -36 +36 @@
+-    welcomeLabelFont.setPointSize(welcomeLabelFont.pointSize() + 4);
++    welcomeLabelFont.setPointSize(welcomeLabelFont.pointSize() + 8);
+@@ -42,2 +42,6 @@
+-    m_ui->buttonOpenDatabase->setIcon(icons()->icon("document-open"));
+-    m_ui->buttonOpenDatabase->setStyleSheet("text-align:center;");
++    m_ui->buttonOpenDatabase->setStyleSheet(QStringLiteral(
++        "QPushButton { background: #086bc6; border: 1px solid #086bc6; border-radius: 5px; color: white; "
++        "padding: 9px; font-weight: 600; } QPushButton:hover { background: #0759a4; } "
++        "QPushButton:focus { border-color: #092b50; }"));
++    m_ui->buttonNewDatabase->setMinimumHeight(38);
++    m_ui->buttonImport->setMinimumHeight(38);
+diff --git a/src/gui/WelcomeWidget.ui b/src/gui/WelcomeWidget.ui
+index 7a753e0..ae84eae 100644
+--- a/src/gui/WelcomeWidget.ui
++++ b/src/gui/WelcomeWidget.ui
+@@ -99 +99 @@
+-      <string>Start storing your passwords securely in a KeePassXC database</string>
++      <string>Keep your notes in one encrypted KDBX file.</string>
+@@ -123 +123 @@
+-    <layout class="QHBoxLayout" name="horizontalLayout_2">
++    <layout class="QVBoxLayout" name="horizontalLayout_2">
+@@ -125 +125 @@
+-      <widget class="QPushButton" name="buttonNewDatabase">
++      <widget class="QPushButton" name="buttonOpenDatabase">
+@@ -127 +127 @@
+-        <string>Create Database</string>
++        <string>Open vault</string>
+@@ -132 +132 @@
+-      <widget class="QPushButton" name="buttonOpenDatabase">
++      <widget class="QPushButton" name="buttonNewDatabase">
+@@ -134 +134 @@
+-        <string>Open Database</string>
++        <string>Create a new vault</string>
+@@ -141 +141 @@
+-        <string>Import File</string>
++        <string>Import file</string>
+@@ -166 +166 @@
+-      <string>Recent databases</string>
++      <string>Recent vaults</string>
+@@ -191 +191 @@
+-      <string>Open a recent database</string>
++      <string>Open a recent vault</string>
+@@ -197,0 +198,2 @@
++  <tabstop>buttonOpenDatabase</tabstop>
++  <tabstop>buttonNewDatabase</tabstop>
+diff --git a/src/gui/entry/EditEntryWidget.cpp b/src/gui/entry/EditEntryWidget.cpp
+index 4a538f8..6da03f9 100644
+--- a/src/gui/entry/EditEntryWidget.cpp
++++ b/src/gui/entry/EditEntryWidget.cpp
+@@ -31,0 +32,2 @@
++#include <QTextCursor>
++#include <QToolButton>
+@@ -241 +243,44 @@
+-    addPage(tr("Entry"), icons()->icon("document-edit"), m_mainWidget);
++    addPage(tr("Note"), icons()->icon("document-edit"), m_mainWidget);
++
++    auto* notes = m_mainUi->notesEdit;
++    auto addFormat = [this, notes](QToolButton* button, const QString& marker, bool wrap) {
++        connect(button, &QToolButton::clicked, this, [notes, marker, wrap] {
++            if (notes->isReadOnly() || !notes->isVisible()) {
++                return;
++            }
++            auto cursor = notes->textCursor();
++            const int start = cursor.selectionStart();
++            const int end = cursor.selectionEnd();
++            cursor.beginEditBlock();
++            if (wrap) {
++                cursor.setPosition(end);
++                cursor.insertText(marker);
++                cursor.setPosition(start);
++                cursor.insertText(marker);
++                cursor.setPosition(start + int(marker.size()));
++                cursor.setPosition(end + int(marker.size()), QTextCursor::KeepAnchor);
++            } else {
++                cursor.setPosition(end > start ? end - 1 : start);
++                cursor.movePosition(QTextCursor::StartOfBlock);
++                while (true) {
++                    const int position = cursor.position();
++                    const bool first = position <= start;
++                    cursor.insertText(marker);
++                    if (first) {
++                        break;
++                    }
++                    cursor.setPosition(position - 1);
++                    cursor.movePosition(QTextCursor::StartOfBlock);
++                }
++                cursor.setPosition(start + int(marker.size()));
++            }
++            cursor.endEditBlock();
++            notes->setTextCursor(cursor);
++            notes->setFocus();
++        });
++    };
++    addFormat(m_mainUi->headingButton, QStringLiteral("## "), false);
++    addFormat(m_mainUi->boldButton, QStringLiteral("**"), true);
++    addFormat(m_mainUi->italicButton, QStringLiteral("*"), true);
++    addFormat(m_mainUi->listButton, QStringLiteral("- "), false);
++    addFormat(m_mainUi->taskButton, QStringLiteral("- [ ] "), false);
+@@ -986,0 +1032 @@
++    m_mainUi->noteTools->setVisible(visible && !m_history);
+@@ -1007 +1053 @@
+-        setHeadline(QString("%1 \u2022 %2").arg(parentName, tr("Entry history")));
++        setHeadline(QString("%1 \u2022 %2").arg(parentName, tr("Note history")));
+@@ -1010 +1056 @@
+-            setHeadline(QString("%1 \u2022 %2").arg(parentName, tr("Add entry")));
++            setHeadline(QString("%1 \u2022 %2").arg(parentName, tr("New note")));
+@@ -1012 +1058 @@
+-            setHeadline(QString("%1 \u2022 %2 \u2022 %3").arg(parentName, entry->title(), tr("Edit entry")));
++            setHeadline(QString("%1 \u2022 %2 \u2022 %3").arg(parentName, entry->title(), tr("Edit note")));
+@@ -1064,0 +1111 @@
++    m_mainUi->noteTools->setVisible(!m_history && !m_mainUi->notesEdit->isHidden());
+diff --git a/src/gui/entry/EditEntryWidgetMain.ui b/src/gui/entry/EditEntryWidgetMain.ui
+index 2f785f0..bd0b772 100644
+--- a/src/gui/entry/EditEntryWidgetMain.ui
++++ b/src/gui/entry/EditEntryWidgetMain.ui
+@@ -14 +14 @@
+-   <string>Edit Entry</string>
++   <string>Edit Note</string>
+@@ -66 +66 @@
+-    <item row="1" column="0">
++    <item row="3" column="0">
+@@ -79 +79 @@
+-    <item row="2" column="1">
++    <item row="4" column="1">
+@@ -89 +89 @@
+-    <item row="8" column="1">
++    <item row="1" column="1">
+@@ -90,0 +91,56 @@
++      <item>
++       <widget class="QWidget" name="noteTools" native="true">
++        <layout class="QHBoxLayout" name="formatLayout">
++         <property name="leftMargin"><number>0</number></property>
++         <property name="topMargin"><number>0</number></property>
++         <property name="rightMargin"><number>0</number></property>
++         <property name="bottomMargin"><number>0</number></property>
++         <item>
++          <widget class="QToolButton" name="headingButton">
++           <property name="text"><string>H2</string></property>
++           <property name="toolTip"><string>Heading</string></property>
++           <property name="accessibleName"><string>Heading</string></property>
++           <property name="autoRaise"><bool>true</bool></property>
++          </widget>
++         </item>
++         <item>
++          <widget class="QToolButton" name="boldButton">
++           <property name="text"><string>B</string></property>
++           <property name="toolTip"><string>Bold</string></property>
++           <property name="accessibleName"><string>Bold</string></property>
++           <property name="autoRaise"><bool>true</bool></property>
++          </widget>
++         </item>
++         <item>
++          <widget class="QToolButton" name="italicButton">
++           <property name="text"><string>I</string></property>
++           <property name="toolTip"><string>Italic</string></property>
++           <property name="accessibleName"><string>Italic</string></property>
++           <property name="autoRaise"><bool>true</bool></property>
++          </widget>
++         </item>
++         <item>
++          <widget class="QToolButton" name="listButton">
++           <property name="text"><string>List</string></property>
++           <property name="toolTip"><string>Bulleted list</string></property>
++           <property name="accessibleName"><string>Bulleted list</string></property>
++           <property name="autoRaise"><bool>true</bool></property>
++          </widget>
++         </item>
++         <item>
++          <widget class="QToolButton" name="taskButton">
++           <property name="text"><string>Task</string></property>
++           <property name="toolTip"><string>Checklist</string></property>
++           <property name="accessibleName"><string>Checklist</string></property>
++           <property name="autoRaise"><bool>true</bool></property>
++          </widget>
++         </item>
++         <item>
++          <spacer name="formatSpace">
++           <property name="orientation"><enum>Qt::Horizontal</enum></property>
++           <property name="sizeHint" stdset="0"><size><width>10</width><height>1</height></size></property>
++          </spacer>
++         </item>
++        </layout>
++       </widget>
++      </item>
+@@ -102 +158 @@
+-          <height>100</height>
++          <height>175</height>
+@@ -106 +162,4 @@
+-         <string>Notes field</string>
++         <string>Markdown note</string>
++        </property>
++        <property name="placeholderText">
++         <string>Write a note in Markdown...</string>
+@@ -125 +184 @@
+-    <item row="2" column="0">
++    <item row="4" column="0">
+@@ -138 +197 @@
+-    <item row="1" column="1">
++    <item row="3" column="1">
+@@ -148 +207 @@
+-    <item row="5" column="1">
++    <item row="2" column="1">
+@@ -158 +217 @@
+-    <item row="7" column="1">
++    <item row="6" column="1">
+@@ -210 +269 @@
+-    <item row="3" column="0">
++    <item row="5" column="0">
+@@ -223 +282 @@
+-    <item row="3" column="1">
++    <item row="5" column="1">
+@@ -250 +309 @@
+-    <item row="8" column="0">
++    <item row="1" column="0">
+@@ -319 +378 @@
+-    <item row="5" column="0">
++    <item row="2" column="0">
+@@ -332 +391 @@
+-    <item row="7" column="0">
++    <item row="6" column="0">
+@@ -369,0 +429,8 @@
++  <tabstop>notesEdit</tabstop>
++  <tabstop>revealNotesButton</tabstop>
++  <tabstop>headingButton</tabstop>
++  <tabstop>boldButton</tabstop>
++  <tabstop>italicButton</tabstop>
++  <tabstop>listButton</tabstop>
++  <tabstop>taskButton</tabstop>
++  <tabstop>tagsList</tabstop>
+@@ -374 +440,0 @@
+-  <tabstop>tagsList</tabstop>
+@@ -378,2 +443,0 @@
+-  <tabstop>revealNotesButton</tabstop>
+-  <tabstop>notesEdit</tabstop>
+diff --git a/src/gui/entry/EntryView.cpp b/src/gui/entry/EntryView.cpp
+index 2f7a0ae..8e21fb1 100644
+--- a/src/gui/entry/EntryView.cpp
++++ b/src/gui/entry/EntryView.cpp
+@@ -475,2 +475,2 @@
+-    header()->showSection(EntryModel::Username);
+-    header()->showSection(EntryModel::Url);
++    header()->hideSection(EntryModel::Username);
++    header()->hideSection(EntryModel::Url);
+@@ -480 +480 @@
+-    header()->showSection(EntryModel::Totp);
++    header()->hideSection(EntryModel::Totp);
+diff --git a/src/main.cpp b/src/main.cpp
+index 1e851f0..067f02d 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -66 +66 @@
+-    QGuiApplication::setDesktopFileName("org.keepassxc.KeePassXC");
++    QGuiApplication::setDesktopFileName("org.wondernotes.WonderNotes");
+@@ -69,0 +70 @@
++    Application::setApplicationName("WonderNotes");
+@@ -73 +74 @@
+-    Application::setApplicationName("KeePassXC");
++    Application::setApplicationDisplayName("Wonder Notes");
+@@ -75 +76 @@
+-    app.setProperty("KPXC_QUALIFIED_APPNAME", "org.keepassxc.KeePassXC");
++    app.setProperty("KPXC_QUALIFIED_APPNAME", "org.wondernotes.WonderNotes");
+@@ -86 +87 @@
+-    parser.setApplicationDescription(QObject::tr("KeePassXC - cross-platform password manager"));
++    parser.setApplicationDescription(QObject::tr("Wonder Notes - encrypted notebooks"));
+@@ -88 +89 @@
+-        "filename(s)", QObject::tr("filenames of the password databases to open (*.kdbx)"), "[filename(s)]");
++        "filename(s)", QObject::tr("filenames of the note vaults to open (*.kdbx)"), "[filename(s)]");
+diff --git a/tests/gui/TestGui.cpp b/tests/gui/TestGui.cpp
+index f1258c5..0b2658f 100644
+--- a/tests/gui/TestGui.cpp
++++ b/tests/gui/TestGui.cpp
+@@ -29,0 +30,2 @@
++#include <QTextCursor>
++#include <QToolButton>
+@@ -843,0 +846,18 @@
++    auto* notes = editEntryWidget->findChild<QPlainTextEdit*>("notesEdit");
++    auto* task = editEntryWidget->findChild<QToolButton*>("taskButton");
++    auto* bold = editEntryWidget->findChild<QToolButton*>("boldButton");
++    QVERIFY(notes && task && bold);
++    QVERIFY(notes->isVisible());
++    notes->setPlainText("One\nTwo\nThree");
++    auto cursor = notes->textCursor();
++    cursor.setPosition(0);
++    cursor.setPosition(8, QTextCursor::KeepAnchor);
++    notes->setTextCursor(cursor);
++    task->click();
++    QCOMPARE(notes->toPlainText(), QString("- [ ] One\n- [ ] Two\nThree"));
++    notes->undo();
++    QCOMPARE(notes->toPlainText(), QString("One\nTwo\nThree"));
++    notes->selectAll();
++    bold->click();
++    QCOMPARE(notes->toPlainText(), QString("**One\nTwo\nThree**"));
++
+@@ -854,0 +875 @@
++    QCOMPARE(entry->notes(), QString("**One\nTwo\nThree**"));

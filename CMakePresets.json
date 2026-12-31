@@ -1,0 +1,34 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "windows-x64",
+      "displayName": "Wonder Notes for Windows 11 x64",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "binaryDir": "${sourceDir}/out/windows-x64",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows",
+        "WITH_BUILD_QT": "ON",
+        "WITH_TESTS": "ON",
+        "WITH_GUI_TESTS": "ON",
+        "KPXC_MINIMAL": "ON",
+        "KPXC_FEATURE_NETWORK": "OFF",
+        "KPXC_FEATURE_UPDATES": "OFF",
+        "KPXC_FEATURE_DOCS": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {"name": "windows-x64", "configurePreset": "windows-x64", "configuration": "Release"}
+  ],
+  "testPresets": [
+    {
+      "name": "windows-x64",
+      "configurePreset": "windows-x64",
+      "configuration": "Release",
+      "output": {"outputOnFailure": true}
+    }
+  ]
+}
